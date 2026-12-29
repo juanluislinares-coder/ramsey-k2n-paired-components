@@ -1,0 +1,287 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,graphicx,tikz}
+\usepackage[margin=30mm,top=25mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{172942}
+\definecolor{sea}{HTML}{006E6C}
+\definecolor{soft}{HTML}{EDF6F4}
+\definecolor{graytext}{HTML}{455B70}
+\definecolor{brick}{HTML}{AB462C}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\papertitle}{Paired rows and fourteen exclusions in a Ramsey construction}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Juan Luis Linares Oyarzún},pdfkeywords={Ramsey numbers, Hadamard matrices, weighing matrices, codes, Lean 4}}
+\setlength{\parindent}{0pt}
+\linespread{1.17}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}COMPLETE BIPARTITE GRAPHS}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytext}Paired rows\quad / \quad 1.0.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\partitle}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\Large\color{ink}\textcolor{sea}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\done}{\hfill\(\square\)}
+\newenvironment{claim}[1]{\par\medskip\begingroup\color{ink}\hrule height .65pt\smallskip{\sffamily\bfseries\color{sea}#1\par}\nobreak}{\par\smallskip\hrule height .35pt\endgroup\medskip}
+\newcommand{\bref}[3]{\par\hangindent=2.1em\hangafter=1\phantomsection\label{ref:#1}\makebox[2.1em][l]{\textcolor{sea}{[#1]}}#2\enspace\href{#3}{\textsf{\footnotesize Source}}}
+\newcommand{\bookref}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\nuevaparte}[2]{\clearpage\partitle{#1}{#2}}
+\raggedbottom
+\newcommand{\bb}{\beta}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\off}{\mathrel{\le_{\rm off}}}
+\newcommand{\rr}{R(K_{2,n},K_{2,n})}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright\papertitle\par}
+\vspace{4pt}
+{\sffamily\large Juan Luis Linares Oyarzún}\hfill{\sffamily\small\color{graytext}29 December 2026}\par
+{\sffamily\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}\quad\textcolor{graytext}{English preprint}}\par
+
+\begin{claim}{Main result}
+In the bordered construction D of \bookref{1}, let \(a=2b-1\), let \(b\) be even and assume that every row component has size two. The system in Section 1 has no solution for any of the following values of \(b\)
+\[
+ \boxed{4,\ 6,\ 8,\ 10,\ 14,\ 22,\ 26,\ 30,\ 32,\ 54,\ 56,\ 62,\ 78,\ 90.}
+\]
+\end{claim}
+
+The parameter \(b\) is one quarter of the border size. Each exclusion rules out one way to construct matrices for \(\rr\). Other component sizes, other constructions and the corresponding Ramsey numbers lie outside the conclusion. The list omits \(b=2\), treated in \bookref{1}.
+
+\subt{How the fourteen cases arise}
+We first rule out a Hadamard factor. For thirteen values a congruence on a local integral lattice forces a weight to be a square. Odd support components must then fit into a short range of sizes. At \(b=56\) the only option would require a projective plane of order ten, excluded by an external computer-assisted result \bookref{4}.
+
+At \(b=4\) the search is different. Only 1,536 matrices pass the weight test. Each would require three mutually orthogonal sign vectors on two coordinates. We give the check of this contradiction and the enumeration method.
+
+\subt{Authorship and scope of verification}
+Our team derived the results specific to this note. We have been unable to establish whether anyone has already published them and make no priority claim. Sections 10 and 11 distinguish earlier work, Lean proofs and external computations.
+
+\nuevaparte{1}{The starting system}
+Fix even \(b\ge2\), \(a=2b-1,\ n=2a,\ m\ge1\). Let \(T,N\) be symmetric of order \(4a\), \(K\) symmetric of order \(4b\) and \(\beta\) of size \(4a\times4b\), all with entries in \(\sgn\). Write \(P=\beta\beta\tp,\ R=T^2,\ C=TN+NT\). The symbol \(\off\) compares off-diagonal entries only. We assume
+\begin{align*}
+ &\beta\tp\one=0,\quad K\one=0,\quad N\one+\beta\one=0,\quad N\beta+\beta K\le0,\\
+ &\beta\tp\beta\off0,\quad K^2+m\beta\tp\beta\off0,\quad R\off0,\\
+ &P-R+|C|\off0,\qquad P+N^2+(m-1)R\off0,\\
+ &|C_{ii}|\le4(a-b).
+\end{align*}
+In D1 of \bookref{1} these conditions arise from a conference core product for \(m>2(a+b)+1\). Here we study the inequalities themselves. Join \(i,j\) when \(P_{ij}<0\) and require components of size two. Let \(S\) swap the two members of each pair.
+
+\subt{From pairs to a Hadamard matrix}
+As \(P\one=0\), paired rows are opposite. After reordering, \(\beta=[H;-H]\) with \(HH\tp=4bI_n\). By D5 of \bookref{1} there are two singular column components, each of size \(2b\). Their indicators span \(\ker H\). Thus \(H\one=0\) and the difference \(f\) of the indicators satisfies \(Hf=0\). The rows of \(H\), followed by \(\one\tp,f\tp\), form a Hadamard matrix \(W\).
+
+Between distinct pairs \(R_{ij}=C_{ij}=0\). By D6 of \bookref{1} and \(TR=RT\), the within-pair entry of \(R\) is constant. It is divisible by four since both rows of \(T\) are orthogonal to a common third sign row. The bound on \(P-R\) gives
+\[
+                 T^2=4aI-4xS,\qquad 0\le x\le b,\quad x\in\Z .
+\]
+\nuevaparte{2}{The Hadamard factor is impossible}
+\begin{claim}{Proposition R}
+For every even \(b\) in the system of Section 1 we have \(x>0\).
+\end{claim}
+Suppose \(x=0\). Distinct rows of \(T\) are at distance \(2a\), so \(u=T\one=4w+2d\one\) for \(d\in\{0,1\}\). From \(Tw=a\one-du/2\) we get \(\sum w_i\equiv a-d\pmod2\). Also \(N\one=0\). Each row of \(N\) has \(2a\) negative signs, so \((TN)_{ii}\equiv u_i\pmod4\). Thus \(C_{ii}/4\equiv d\pmod2\). Since \(C\one=4Nw\), each pair block \(B_i\) of \(C/4\) is integral symmetric with odd off-diagonal entry.
+
+Now \(TC=CT\), hence \(B_iT_{ij}=T_{ij}B_j\) in blocks of order two. There are two possibilities.
+
+\lead{Some \(B_i\) has unequal diagonals}
+It has no sign eigenvector. Every incident block is invertible, since a rank-one block would give such a vector. Each \(B_j\) also has unequal diagonals, since an invertible sign matrix of order two sends sign lines to coordinate axes, which are not eigenlines of \(B_i\). The \(B_i\) are similar. As each commutes with the symmetric Hadamard matrix \(T_{ii}\), signed permutations reduce them all to \(\lambda I+eH_2\), with \(H_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\) and common \(e>0\). The only Hadamard matrices of order two commuting with \(H_2\) are \(\pm H_2\). Thus \(T=F\otimes H_2\), with \(F\) Hadamard of order \(n\equiv2\pmod4,\ n>2\), impossible.
+
+\lead{Equal diagonals within each pair}
+The two eigenlines in each block are the sum and difference lines. No \(T_{ij}\) is invertible. Its two active lines must have the same eigenvalue. The two values in each \(B_i\) differ by \(2\bmod4\) and have common parity across blocks. Ordering the normalized lines by residue gives \(T=\diag(2A,2D)\) with \(A^2=aI_n\) and \(A\) symmetric ternary. In order \(2\bmod4\) the weight \(a\) must be a sum of two squares \bookref{2}, yet \(a\equiv3\bmod4\). \done
+\nuevaparte{3}{Two pairs of complementary matrices}
+As \(x>0\), \(T\) commutes with \(S\). The nonpositive matrix \(N\beta+\beta K\) has zero row sums and therefore vanishes. Hence \(N\) preserves the difference space, the image of \(\beta\), and by symmetry also the sum space. In the orthonormal basis of pair sums and differences we obtain
+\[
+ T=\diag(2A,2D),\; N=\diag(2U,2G),\quad
+ A^2=pI,\; D^2=qI,\quad p=a-x,\; q=a+x .
+\]
+All four matrices are symmetric with entries \(0,\pm1\). At each position exactly one of \(A,D\) and one of \(U,G\) is nonzero, since reduced entries are half-sums and half-differences of signs. For \(i\ne j\) the two possible entries of \(N^2\) between pairs equal \(2(U^2\pm G^2)_{ij}\). Hence
+\[
+ U\one=0,\qquad 2GH=-HK,\qquad |(G^2)_{ij}|\le -(U^2)_{ij}\quad(i\ne j).
+\]
+Since \(C\) does not join distinct pairs, the anticommutators are diagonal. The one for \(A,U\) commutes with \(A\) because \(A^2=pI\). Its diagonal is constant on each component of the support of \(A\). For \(D\) there is a single component, as \(q>n/2\) and each component has at least \(q\) vertices. Thus
+\[
+ AU+UA=2\diag(\alpha_i),\qquad DG+GD=2\delta I .
+\]
+\begin{claim}{Coefficient constraints}
+\[
+ \sum_i\alpha_i=0,\quad \alpha_i+\delta\equiv p\pmod2,\quad
+ |\alpha_i+\delta|\le b-1,\quad |\alpha_i-\delta|\le b-x .
+\]
+\end{claim}
+The sum follows by testing on the all-ones vector. Modulo two, \(D\equiv J+A,\ G\equiv J+U\), and rows of \(U\) have even weight. The bounds come from the entries \(4(\alpha_i\pm\delta)\) of \(C\). If \(x=b\), then \(\alpha_i=\delta\) although \(p=b-1\) is odd. Thus \(0<x<b,\ p\ge b\), and both weights are sums of two squares \bookref{2}.
+\nuevaparte{4}{Components, traces and congruences}
+In L1, L2, L4 and L5 we join \(i\ne j\) when \((U^2)_{ij}<0\). The \(h\) components \(P\) may differ from the support components of \(A\).
+
+\lead{L1}
+\(U\one_P=0\). Indeed \(U^2\one_P=0\), so \(\|U\one_P\|^2=0\). The Laplacian energy identity for \(U^2\) shows that \(\ker U\) consists of the vectors constant on each component \bookref{1}.
+
+\lead{L2}
+At most two components have odd size. The vectors \(G\one_P\) are orthogonal by the bound on \(G^2\), and their entries have the parity of \(|P|\) by L1. For three orthogonal odd vectors \(u,v,w\), the product \((u+v)\tp(u+w)\) would be both \(0\) and \(n\equiv2\pmod4\).
+
+\lead{L4, L5}
+If \(AU=-UA\), \(A\) preserves \(\ker U\). Thus the row sums of \(A\) over each block are constant in each source block. Their matrix \(M\) satisfies \(M^2=pI_h\). On the image of \(U\) both operators are invertible and anticommute. Taking determinants, \(n-h\) is even. Hence \(h\) is positive and even.
+
+\lead{L3}
+Symmetry of \(K\), \(K\one=0\) and \(2GH=-HK\) give \(Kf=2tf\) with \(t\) even, since each entry of \(Kf\) is twice a sum of \(2b\) signs. Put
+\[
+ Q=\diag(G,0,-t),\qquad QW=W(-K/2),\qquad
+ \tr G^2=4b^2-t^2 .
+\]
+The last identity uses \(\tr Q^2=\tr K^2/4\). Swapping members within pairs makes the first column of \(H\) positive. Thus \(\one\tp G\one=t-2bK_{11}\). For \(V=U+G\) off-diagonal terms sum to \(n(n-1)\bmod4\). If \(r\) counts nonzero diagonal entries of \(G\), then
+\[
+ \tr U+\tr G\equiv t+2,\quad \tr U\equiv 2-r,\quad
+ \tr G\equiv r+t\pmod4.
+\]
+Indeed, \(U\) has \((n^2-4b^2+t^2)/2\) negative entries, an even number, so by symmetry the number on its diagonal is also even.
+\nuevaparte{5}{The exponent of two}
+\lead{L8}
+For \(z\in\Z^n\), set \(\eta_i=1\) if \(V_{ii}=-1\) and \(0\) otherwise. Writing \(V=J+2X\), symmetry of \(X\) and \(z_i^2\equiv z_i\bmod2\) give
+\[
+       z\tp Uz\equiv-z\tp Gz+(\one\tp z)^2+2\eta\tp z\pmod4 .
+\]
+\begin{claim}{Theorem V}
+If \(v_2(b)\) is odd, \(4\mid r\), \(\tr U\equiv2\pmod4\) and \(p\) is a square.
+\end{claim}
+Use the standard dot product throughout \(\Q_2^{4b}\). Let \(E\) consist of the vectors over \(\Z_2\) of even sum, \(h_0=\one/2\) and \(L=E+\Z_2h_0\). This lattice is even and self-dual. Indeed \(h_0^2=b\) is even, \(h_0\cdot E\subset\Z_2\), and both indices over \(E\) are two.
+
+As \(G\one\) and \(t\) are even, \(QE\subset E\). With the normalization of L3, \(Qh_0\) is integral of even sum \(-bK_{11}\). Since \(K\equiv J\bmod2\), \(-K/2\) sends \(E\) to integral vectors of sum zero and kills \(h_0\). Write \(4b=2^{2k+1}u\) for a unit \(u\). Then \(L'=2^{-k}WL\) is also \(Q\)-stable. By \(W\tp W=4bI\), products scale by \(2u\), so \((L')^*=L'/2\) and its squared norms lie in \(4\Z_2\).
+
+Let \(y\) indicate the nonzero diagonal entries of \(G\), extended by two zeros. Its weight \(r\) is even by L3 and the weight of \(G\). The function \(z\mapsto z\cdot Qz\bmod2\) is additive on all of \(L\) by symmetry and integrality. On \(E\) it equals \(y\cdot z\). Since \(2e_1\cdot h_0=1\), one of \(c=y,y+2e_1\) represents it on all of \(L\).
+
+For \(z\in L\cap L'\) we also have \(Qz\in L\cap L'\), so \(c\cdot z\equiv z\cdot Qz\equiv0\bmod2\). Thus \(c/2\in(L\cap L')^*=L+L'/2\), by full-rank lattice duality. Hence \(c=2a_0+d\) with \(a_0\in L,\ d\in L\cap L'\). This gives \(r\equiv c^2\equiv d^2\equiv0\bmod4\). L3 gives the trace and Section 6 the square. \done
+\nuevaparte{6}{Odd support components}
+From here through Section 8 assume \(v_2(b)\) odd. For a component \(B\) of the support of \(A\), of size \(l\), let \(A_B,U_B\) be the principal submatrices. Since \(A\) is block diagonal,
+\[
+ A_B^2=pI,\qquad A_BU_B+U_BA_B=2\alpha_B I,\qquad
+ p\tr U_B=\alpha_B\tr A_B .
+\]
+The last identity follows by multiplying by \(A_B\) and taking traces. Since \(\tr U\ne0\), some \(\tr A_B\ne0\). It is an integral multiple of \(\sqrt p\), so \(p=s^2\) with \(s\ge2\). Set \(k_B=\tr A_B/s\), the difference of multiplicities. Then \(k_B\equiv l\bmod2\) and
+\[
+           s\tr U=\sum_B\alpha_B k_B,\qquad \sum_B l_B\alpha_B=0 .
+\]
+
+\lead{Divisibility U}
+If \(k_B\ne0\), then \(s\mid\alpha_B\). Indeed \(Y=A_BU_B-\alpha_B I\) anticommutes with \(A_B\), hence is singular since similarity between \(A_B\) and \(-A_B\) would force zero trace. On a primitive integral vector in its kernel, \(A_BU_Bv=U_BA_Bv=\alpha_Bv\). Thus \(pU_B^2v=\alpha_B^2v\) and \(p\mid\alpha_B^2\).
+
+\lead{Classical bound \bookref{3}}
+For odd \(l\), two rows share an odd number of zeros since their supports meet evenly. With \(z=l-p\), each zero of a row occurs in \(z-1\) other rows. Thus \(l-1\le z(z-1)\), or \(l\ge s^2+s+1\). Equality gives a projective plane of order \(s\) on the zero positions.
+
+\lead{If \(s\) is odd}
+All \(\alpha_B\) have the same parity. If even, the two sums above would agree modulo four, impossible. They are odd. If all sizes were even, the balance would give \(0\equiv n\pmod4\). There are exactly two odd sizes, since \(4p>n\) allows at most three components.
+\nuevaparte{7}{The second branch and the sieve}
+\lead{If \(s\) is even}
+Since \(q=n-s^2\) is a sum of two squares and \(n\equiv6\bmod8\), \(s\equiv2\bmod4\). Put \(r_B=\rk_{\F_2}A_B,\ d_B=l_B-2r_B\ge0\), using \(A_B^2\equiv0\bmod2\). Also \(\ker D=\operatorname{im}D\) modulo two. If \(Dv=2w\) over the integers, \(Dw=(q/2)v\) with \(q/2\) odd. As \(D\equiv A+J\), we get \(\sum d_B\le2\). Reducing \(A_B\pm sI\) modulo two gives \(|k_B|\le d_B\).
+
+The binary row code \(C_B\) is doubly even by orthogonality and \(4\mid s^2\). Summing \(i^{\mathrm{wt}(v)}\) on cosets of \(C_B\), those outside its dual cancel by translation. We obtain
+\[
+       (1+i)^{l_B}=2^{r_B}\!\!\sum_{v\in C_B^\perp/C_B} i^{\mathrm{wt}(v)} .
+\]
+The complex argument gives \(l_B\equiv0\bmod8\) for \(d_B=0\) and \(l_B\equiv\pm1\bmod8\) for \(d_B=1\). A single defect two would require size \(6\bmod8\), hence \(4\mid\alpha_B\) by balance. Since \(k_B\) is even and all other \(k\)'s vanish, this contradicts \(s\tr U\equiv4\bmod8\). Thus there are two defects one and both sizes are \(7\bmod8\).
+
+\subt{A short size test}
+Let \(l,r'\) be the two odd sizes and \(e\) the remaining size, zero if absent. Put \(w=2(b-x)\) and \(L=s^2+s+1\), raised to \(47\) for \(s=6\). Thus \(l,r'\ge L\). Both signs occur among the coefficients by balance and trace. Some odd-order block has a nonzero coefficient divisible by \(s\). Hence \(w>s\). If \(n<2L+p\), there is no third block. In that case
+\[
+     ul=vr',\qquad u,v\ge1,\qquad s(u+v)\le w .
+\]
+Here \(su,sv\) are the absolute values of the two coefficients. For even \(s\) and \(w<10s\), we have \(u\equiv v\bmod8\) and \(u+v<10\), hence \(u=v\) and \(l=r'=a\).
+\nuevaparte{8}{Thirteen exclusions by size}
+For each row we tested all natural \(s\) with \(0<x=2b-1-s^2<b\), keeping only those for which \(q=4b-2-s^2=i^2+j^2\). A dash means none remained. The last column follows the order of the second.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(b\)&\((x,s)\)&Contradiction\\
+\midrule
+ 6 & \((2,3)\) & \(2L=26>22\)\\
+ 8 & --- & No admissible weight\\
+10 & --- & No admissible weight\\
+14 & \((2,5)\)& \(2L=62>54\)\\
+22 & \((18,5),(7,6)\) & \(e=0,\ w=8<10\quad /\quad 2L=94>86\)\\
+26 & \((2,7)\)& \(2L=114>102\)\\
+30 & \((23,6)\)& \(e=0,\ l=59\not\equiv7\bmod8\)\\
+32 & \((27,6)\)& \(e=0,\ w=10<12\)\\
+54 & --- & No admissible weight\\
+56 & \((11,10)\)& \(l=r'=111\), plane of order ten\\
+62 & \((23,10),(2,11)\)& \(e=0,\ l=123\not\equiv7\bmod8\quad /\quad 266>246\)\\
+78 & \((74,9)\)& \(w=8<9\)\\
+90 & --- & No admissible weight\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{\(b=56\)}
+Here \(n=222\) and each odd block has at least \(111\) rows. Equality for both gives the plane ruled out by \bookref{4}. In the formalization, the exclusion of size \(111\) for \(s=10\) is an explicit hypothesis.
+
+\lead{Limits of the proof}
+At \(b=12\) the exponent of two is even. At \(b=18\), \(x=10,\ s=5\) admits two sizes \(35\) with opposite coefficients \(5,-5\) and \(\delta=0\) in the size test. This does not settle existence in either case. For \(b\equiv0\bmod4\) the blocks can have equal size \(7\bmod8\). We use no bound requiring unequal sizes.
+\nuevaparte{9}{The order-fourteen exclusion}
+Take \(b=4,\ a=7,\ n=14\). Section 2 excludes \(x=0\), parity excludes \(x=4\), and \(x=1\) would give weight \(6\), which is not a sum of two squares.
+
+\lead{\(x=2\)}
+Here \(p=5,\ q=9\). Every block of \(A\) has even order by the determinant. If all \(\alpha_B\) were odd, their balance would give \(0\equiv14\bmod4\). They are even, so \(\delta\) is odd with \(|\delta|\le2\) by averaging the bounds. Over \(\F_3\), \(D^2=0\) and \(DG+GD=\pm2I\) imply \(\ker D=\operatorname{im}D\). This totally isotropic space of dimension seven would require \(-1\) to be a square. Indeed an adapted basis with dual vectors gives Gram matrix \(\left(\begin{smallmatrix}0&I\\I&F\end{smallmatrix}\right)\) of determinant \((-1)^7\).
+
+\lead{\(x=3\)}
+Now \(p=4,\ q=10\). Parity and \(|\alpha_i-\delta|\le1\) give \(\alpha_i=\delta=0\) by balance. We enumerate \(A^2=4I\) up to simultaneous signed row and column permutations. Newly discovered vertices receive a positive edge and consecutive labels. Weight-four rows are completed subject to symmetry and orthogonality. Signed isomorphism checks give 28 connected blocks up to order 14 and, by direct sums, 68 classes of order 14.
+
+On each intersection of \(c\) entries of two rows of \(D\), the signs must differ \(c/2\) times. The parity equations leave 16 classes. Identifying \(A\) with \(-A\) and restoring sign choices that may affect \(U\one=0\) gives a cover by 1,198 orientations. For each we search for symmetric ternary \(U\) with \(U\one=0,\ AU=-UA,\ U^2\off0\) and at most 64 zeros.
+
+Of 2,660 outputs, 1,124 have 12, 36, 44, 52 or 56 zeros, incompatible with \(64-t^2\). In the remaining 1,536 with 60 zeros, three rows of \(U\) are pairwise orthogonal and each pair has precisely the same two common zero columns. By the bound on \(G^2\), the three rows of \(G\) restricted to those columns would be pairwise orthogonal sign vectors. This is impossible. \done
+\nuevaparte{10}{Restrictions at odd primes}
+\begin{claim}{L6 and strengthening W}
+If \(\ell\) is an odd prime and \(v_\ell(b)\) is odd, the characteristic polynomial of \(Q\) is a square modulo \(\ell\) and \(\ell\mid t\). If also \(\ell\equiv3\bmod4\), then \(\ell\mid\delta\).
+\end{claim}
+Take \(L=\Z_\ell^{4b},\ L'=\ell^{-k}WL\), with \(2k+1=v_\ell(b)\). Both lattices are \(Q\)-stable since \(2\) is a unit. Their duals are \(L\) and \(\ell^{-1}L'\). The image \(C_0\) of \(L\cap L'\) in \(L/\ell L\) is isotropic. For \(z\in L\) perpendicular to it modulo \(\ell\), \(z/\ell\in L+\ell^{-1}L'\), hence \(C_0=C_0^\perp\). In an adapted basis self-adjointness gives transpose diagonal blocks, so the polynomial is a square.
+
+\lead{\(\ell\mid t\)}
+Over the reals \(Y=DG-\delta I\) anticommutes with \(G\) and \(Y^2=\delta^2I-qG^2\). Nonzero eigenvalues pair with their opposites except possibly \(g,-g\) with \(qg^2=\delta^2\). If an excess remains, the trace makes \(g\) rational, hence integral. The excess is even since \(G\) has even order and \(Y\) is skew and invertible on the kernel when \(\delta\ne0\). If \(\delta=0\), \(D\) pairs all nonzero values. Thus the polynomial is even apart from a factor \((X-g)^{2j}\). Dividing by this monic factor preserves integral coefficients. The multiplicity of zero stays even modulo \(\ell\). The extra factors \(X(X+t)\) of \(Q\) force \(\ell\mid t\).
+
+\lead{\(\ell\mid\delta\)}
+Over \(\F_\ell\) the zero-primary part of \(Q\) is hyperbolic. Indeed the primary projector is a polynomial in \(Q\), is self-adjoint and splits \(C_0\) across the two parts. If \(\delta\ne0\) in the field, each nilpotent block \(J\) of \(G\) satisfies \(JB+BJ=2\delta I\) with the corresponding block of \(D\). The alternating diagonal sum cancels on the left but not on the right in odd size. All sizes are even.
+
+Take the half nearest the kernel in each chain. Together they are isotropic by moving powers of \(G\) across the inner product. They give half the dimension. Thus the zero part of \(G\) would be hyperbolic, yet that of \(Q\) adds \(\langle1,1\rangle\), anisotropic for \(\ell\equiv3\bmod4\). Comparing determinants gives the contradiction. \done
+\nuevaparte{11}{What has been verified}
+\lead{Priority}
+D1, D5 and D6 are taken from \bookref{1}. L1 applies the Laplacian argument of D2. L2 adapts the parity obstruction of D5. L4 and L5 use equitable partitions and a determinant. L8 is an elementary identity for any symmetric sign matrix. We do not count these mechanisms as new.
+
+The weight and size conditions already appear in \bookref{2} and \bookref{3}. General work on codes and lattices includes \bookref{5}, \bookref{6}. Our search did not locate exclusion R for this system, the combined constraints of L3, V, U and L6 with W, or an equivalent list of these fourteen exclusions. We view each row as an application of the same test, except for the search in Section 9. The Lortz thesis and the 2002 paper remain unchecked in full \bookref{7}, \bookref{8}.
+
+\lead{Lean 4.29.1}
+The index contains 76 axiom checks across 21 modules. It covers parity in R, L1--L5, L8, the weight calculation, block constraints, divisibility, the zero bound, duality and spectral steps with explicit assumptions, the arithmetic sieve and the final order-14 cut.
+
+The initial reduction and block classification in R, concrete lattices and bases, the part of W for \(\delta\), coding results, the two-square theorem and plane nonexistence remain paper proofs or external results. The text supplies the links between modules. The exhaustive generation in Section 9 is external. An executable Lean checker rereads the matrices. We make no claim of an end-to-end formalization of the main theorem.
+
+\lead{Contributions}
+Juan Luis Linares Oyarzún directed the study. Claude developed the enumeration and component laws. GPT contributed reductions R, T, U, V and W. Codex reviewed sources, formalized proofs, checked coverage and prepared both editions. Claude reviewed the arguments. AI-assisted review does not constitute journal peer review.
+\nuevaparte{12}{References and materials}
+\begingroup\small
+\bref{1}{J. L. Linares Oyarzún, \emph{Product obstructions and two-block rigidity for Ramsey numbers of bipartite graphs}, preprint, part D (2026).}{https://doi.org/10.5281/zenodo.25769707}
+\bref{2}{H. C. Chan, C. A. Rodger, J. Seberry, \emph{On inequivalent weighing matrices}, necessary conditions, p.~300.}{https://documents.uow.edu.au/~jennie/WEBPDF/107_1986.pdf}
+\bref{3}{J. Seberry Wallis, A. L. Whiteman, \emph{Some results on weighing matrices}, Bull. Austral. Math. Soc., \S2, pp.~436--437.}{https://doi.org/10.1017/S0004972700024096}
+\bref{4}{C. Bright, K. K. H. Cheung, B. Stevens, I. Kotsireas, V. Ganesh, \emph{A SAT-based Resolution of Lam's Problem}.}{https://arxiv.org/abs/2012.04715}
+\bref{5}{M. Harada, A. Munemasa, \emph{On the Classification of Weighing Matrices and Self-Orthogonal Codes}.}{https://arxiv.org/abs/1011.5382}
+\bref{6}{A. Munemasa, H. Tamura, \emph{The Codes and the Lattices of Hadamard Matrices}.}{https://arxiv.org/abs/1006.2414}
+\bref{7}{R. Lortz, \emph{Über Ramseyzahlen vollständiger bipartiter Graphen}, TU Braunschweig (1999). Catalogue entry.}{https://d-nb.info/959597964}
+\bref{8}{R. Lortz, I. Mengersen, \emph{On the Ramsey numbers \(r(K_{2,n-1},K_{2,n})\) and \(r(K_{2,n},K_{2,n})\)}, Utilitas Mathematica 61 (2002), 87--95. Contents.}{https://combinatorialpress.com/um/vol61/}
+\endgroup
+\subt{Reproduction}
+The repository includes both texts, the theorem index, counting programs and instructions. The order-14 data accompany the Zenodo deposit. A SHA-256 manifest identifies the files.
+
+\href{https://github.com/juanluislinares-coder/ramsey-k2n-paired-components}{\textsf{GitHub \quad ramsey-k2n-paired-components}}\par
+\href{https://doi.org/10.5281/zenodo.25772853}{\textsf{Zenodo \quad 10.5281/zenodo.25772853}}\par
+\medskip
+{\small\textcopyright\ 2026 Juan Luis Linares Oyarzún. Text and data under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.}
+\end{document}

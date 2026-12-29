@@ -1,0 +1,126 @@
+Lean 4.29.1 / Mathlib 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+2026-12-29 / bash verificar.sh
+Directorio temporal omitido. Temporary build path omitted.
+
+Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+BordeDBase OK
+BordeDNucleo OK
+BordeDRango OK
+Componentes OK
+Catorce OK
+Cociente OK
+Paridad OK
+Congruencias OK
+Normalizacion OK
+Criba OK
+Balance OK
+TrazaBloque OK
+Divisibilidad OK
+Defecto OK
+Ceros OK
+Hadamard OK
+Reticulo OK
+Polinomio OK
+Reduccion OK
+Espectro OK
+Indice OK
+'BorderD.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderD.card_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderD.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderD.rank_add_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderD.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorderD.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.evenRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L3fromH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.completeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.PairFrame.traces_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.frameExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.PairFrame.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.PairFrame.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.PairFrame.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.antiSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.eigenDivides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockDvdSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.oddBlockTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.oddBlockDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.blockEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.familySquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.familyEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.TraceSlot.evenResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.TraceSlot.oddResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.WeightBlock.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.WeightBlock.countZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.WeightBlock.oddSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.HadamardPair.rowsMod' depends on axioms: [propext, Quot.sound]
+'Pares.HadamardPair.diagMod' depends on axioms: [propext, Quot.sound]
+'Pares.HadamardPair.totalMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.HadamardPair.offMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.HadamardPair.offOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.Lattice.L6_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.Lattice.V_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.Lattice.V_norm4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L6_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L6_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L6_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L6_changeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.reduceBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.atMostThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.weightedTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.strictEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.supportRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.diagonalFromRows' depends on axioms: [propext, Quot.sound]
+'Pares.supportLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.deltaConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.alphaBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.labelParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.W_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.oddTriangle' depends on axioms: [propext, Quot.sound]
+'Pares.cut14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.wrongWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.table' does not depend on any axioms
+'Pares.stop_sound' depends on axioms: [propext, Quot.sound]
+'Pares.size_from_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pares.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+21/21 Lean + leanchecker, 76/76 axiom checks.
+
+leanchecker -v
+replaying BordeDBase
+replaying BordeDNucleo
+replaying BordeDRango
+replaying Componentes
+replaying Catorce
+replaying Cociente
+replaying Paridad
+replaying Congruencias
+replaying Normalizacion
+replaying Criba
+replaying Balance
+replaying TrazaBloque
+replaying Divisibilidad
+replaying Defecto
+replaying Ceros
+replaying Hadamard
+replaying Reticulo
+replaying Polinomio
+replaying Reduccion
+replaying Espectro
+replaying Indice

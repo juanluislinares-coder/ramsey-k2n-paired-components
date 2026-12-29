@@ -1,0 +1,287 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,graphicx,tikz}
+\usepackage[margin=30mm,top=25mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{172942}
+\definecolor{sea}{HTML}{006E6C}
+\definecolor{soft}{HTML}{EDF6F4}
+\definecolor{graytext}{HTML}{455B70}
+\definecolor{brick}{HTML}{AB462C}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\papertitle}{Componentes de dos filas y catorce exclusiones en una construcción de Ramsey}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Juan Luis Linares Oyarzún},pdfkeywords={Ramsey numbers, Hadamard matrices, weighing matrices, codes, Lean 4}}
+\setlength{\parindent}{0pt}
+\linespread{1.17}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}GRAFOS BIPARTITOS COMPLETOS}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytext}Componentes de dos filas\quad / \quad 1.0.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\partitle}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\Large\color{ink}\textcolor{sea}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\done}{\hfill\(\square\)}
+\newenvironment{claim}[1]{\par\medskip\begingroup\color{ink}\hrule height .65pt\smallskip{\sffamily\bfseries\color{sea}#1\par}\nobreak}{\par\smallskip\hrule height .35pt\endgroup\medskip}
+\newcommand{\bref}[3]{\par\hangindent=2.1em\hangafter=1\phantomsection\label{ref:#1}\makebox[2.1em][l]{\textcolor{sea}{[#1]}}#2\enspace\href{#3}{\textsf{\footnotesize Enlace}}}
+\newcommand{\bookref}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\nuevaparte}[2]{\clearpage\partitle{#1}{#2}}
+\raggedbottom
+\newcommand{\bb}{\beta}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\off}{\mathrel{\le_{\rm off}}}
+\newcommand{\rr}{R(K_{2,n},K_{2,n})}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Resultados}{start}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright\papertitle\par}
+\vspace{4pt}
+{\sffamily\large Juan Luis Linares Oyarzún}\hfill{\sffamily\small\color{graytext}29 de diciembre de 2026}\par
+{\sffamily\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}\quad\textcolor{graytext}{Prepublicación en español}}\par
+
+\begin{claim}{Resultado principal}
+En la construcción con borde D de \bookref{1}, supongamos que \(a=2b-1\), \(b\) es par y todas las componentes de filas tienen tamaño dos. El sistema de la sección 1 no tiene solución para ninguno de estos valores de \(b\)
+\[
+ \boxed{4,\ 6,\ 8,\ 10,\ 14,\ 22,\ 26,\ 30,\ 32,\ 54,\ 56,\ 62,\ 78,\ 90.}
+\]
+\end{claim}
+
+El parámetro \(b\) cuenta cuartos del tamaño del borde. Cada exclusión elimina una manera de construir matrices para \(\rr\). Otros tamaños de componente, otras construcciones y los valores de Ramsey correspondientes quedan fuera de esta conclusión. El caso \(b=2\), tratado en \bookref{1}, no entra en la lista.
+
+\subt{Cómo se llega a los catorce casos}
+Primero se descarta un factor de Hadamard. Para trece valores, una congruencia sobre una red entera local obliga a que cierto peso sea un cuadrado. Las componentes impares del soporte deben entonces caber en un intervalo muy corto de tamaños. En \(b=56\), la única posibilidad exigiría un plano proyectivo de orden diez, excluido por un resultado externo con prueba informática \bookref{4}.
+
+Para \(b=4\) el recorrido es distinto. Sólo sobreviven al peso 1\,536 matrices. Cada una exigiría tres vectores de signos mutuamente ortogonales en dos coordenadas. Publicamos el control de esa contradicción y el método de enumeración.
+
+\subt{Autoría y alcance de la verificación}
+Nuestro equipo dedujo los resultados específicos de esta nota. No hemos podido constatar si alguien ya los publicó y no reivindicamos prioridad. Distinguimos los antecedentes, las pruebas en Lean y los cálculos externos en las secciones 10 y 11.
+
+\nuevaparte{1}{El sistema de partida}
+Fijemos \(b\ge2\) par, \(a=2b-1,\ n=2a,\ m\ge1\). Sean \(T,N\) simétricas de orden \(4a\), \(K\) simétrica de orden \(4b\) y \(\beta\) de tamaño \(4a\times4b\), todas de signos. Escribamos \(P=\beta\beta\tp,\ R=T^2,\ C=TN+NT\). El símbolo \(\off\) compara sólo fuera de la diagonal. Las hipótesis son
+\begin{align*}
+ &\beta\tp\one=0,\quad K\one=0,\quad N\one+\beta\one=0,\quad N\beta+\beta K\le0,\\
+ &\beta\tp\beta\off0,\quad K^2+m\beta\tp\beta\off0,\quad R\off0,\\
+ &P-R+|C|\off0,\qquad P+N^2+(m-1)R\off0,\\
+ &|C_{ii}|\le4(a-b).
+\end{align*}
+En D1 de \bookref{1} estas condiciones proceden de un producto con núcleo de conferencia para \(m>2(a+b)+1\). Aquí se estudian las desigualdades mismas. Unimos \(i,j\) cuando \(P_{ij}<0\) y exigimos componentes de dos vértices. Sea \(S\) la permutación que intercambia los dos de cada pareja.
+
+\subt{De las parejas a una matriz de Hadamard}
+Como \(P\one=0\), cada pareja consta de filas opuestas. Reordenando se obtiene \(\beta=[H;-H]\), con \(HH\tp=4bI_n\). Por D5 de \bookref{1} las componentes de columnas son dos, ambas singulares de tamaño \(2b\). Sus indicadores generan \(\ker H\). Así \(H\one=0\) y la diferencia \(f\) de los indicadores satisface \(Hf=0\). Las filas de \(H\), seguidas por \(\one\tp,f\tp\), forman una matriz de Hadamard \(W\).
+
+Entre parejas distintas se tiene \(R_{ij}=C_{ij}=0\). Por D6 de \bookref{1} y \(TR=RT\), el valor de \(R\) dentro de cada pareja es común. Es múltiplo de cuatro porque las dos filas de \(T\) son ortogonales a una misma tercera fila de signos. Por la cota de \(P-R\),
+\[
+                 T^2=4aI-4xS,\qquad 0\le x\le b,\quad x\in\Z .
+\]
+\nuevaparte{2}{El factor de Hadamard es imposible}
+\begin{claim}{Proposición R}
+Para todo \(b\) par del sistema de la sección 1 se cumple \(x>0\).
+\end{claim}
+Supongamos \(x=0\). Las filas de \(T\) distan dos a dos \(2a\), luego \(u=T\one=4w+2d\one\) con \(d\in\{0,1\}\). De \(Tw=a\one-du/2\) resulta \(\sum w_i\equiv a-d\pmod2\). Además \(N\one=0\). Cada fila de \(N\) tiene \(2a\) signos negativos, así que \((TN)_{ii}\equiv u_i\pmod4\). Por tanto \(C_{ii}/4\equiv d\pmod2\). Como \(C\one=4Nw\), cada bloque \(B_i\) de \(C/4\) en una pareja es entero simétrico con entrada exterior impar.
+
+Ahora \(TC=CT\), de modo que \(B_iT_{ij}=T_{ij}B_j\) en bloques de orden dos. Hay dos posibilidades.
+
+\lead{Algún \(B_i\) tiene diagonales distintas}
+Carece de vector propio de signos. Todo bloque incidente es invertible, pues uno de rango uno daría tal vector. Cada \(B_j\) tiene también diagonales distintas, ya que una matriz de signos invertible de orden dos lleva las rectas de signos a los ejes, que no son propios de \(B_i\). Los \(B_i\) son semejantes. Al conmutar con \(T_{ii}\), una Hadamard simétrica, todos se reducen por permutaciones con signo a \(\lambda I+eH_2\), con \(H_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\) y \(e>0\) común. Las únicas Hadamard de orden dos que conmutan con \(H_2\) son \(\pm H_2\). Luego \(T=F\otimes H_2\), con \(F\) de Hadamard de orden \(n\equiv2\pmod4,\ n>2\), imposible.
+
+\lead{Todas las diagonales coinciden en su pareja}
+Las dos rectas propias de cada bloque son las de suma y diferencia. Ningún \(T_{ij}\) es invertible. Sus dos rectas activas deben tener igual valor propio. Los dos valores de cada \(B_i\) difieren en \(2\bmod4\), con paridad común a todos. Ordenando las rectas normalizadas por residuo se obtiene \(T=\diag(2A,2D)\) con \(A^2=aI_n\) y \(A\) simétrica ternaria. En orden \(2\bmod4\) el peso \(a\) debe ser suma de dos cuadrados \bookref{2}, pero \(a\equiv3\bmod4\). \done
+\nuevaparte{3}{Dos pares de matrices complementarias}
+Como \(x>0\), \(T\) conmuta con \(S\). La matriz no positiva \(N\beta+\beta K\) tiene sumas de fila nulas y por tanto se anula. Así \(N\) conserva el espacio de diferencias, imagen de \(\beta\), y por simetría también el de sumas. En la base ortonormal de sumas y diferencias de pareja resulta
+\[
+ T=\diag(2A,2D),\; N=\diag(2U,2G),\quad
+ A^2=pI,\; D^2=qI,\quad p=a-x,\; q=a+x .
+\]
+Las cuatro matrices son simétricas con entradas \(0,\pm1\). En cada posición exactamente una de \(A,D\) y una de \(U,G\) es no nula, pues las entradas reducidas son semisumas y semidiferencias de signos. Para \(i\ne j\) las dos entradas posibles de \(N^2\) entre parejas valen \(2(U^2\pm G^2)_{ij}\). Luego
+\[
+ U\one=0,\qquad 2GH=-HK,\qquad |(G^2)_{ij}|\le -(U^2)_{ij}\quad(i\ne j).
+\]
+Como \(C\) no une parejas, los anticonmutadores son diagonales. El de \(A,U\) conmuta con \(A\) porque \(A^2=pI\). Su diagonal es constante en cada componente del soporte de \(A\). Para \(D\) sólo hay una componente, pues \(q>n/2\) y cada componente tiene al menos \(q\) vértices. Así
+\[
+ AU+UA=2\diag(\alpha_i),\qquad DG+GD=2\delta I .
+\]
+\begin{claim}{Restricciones de los coeficientes}
+\[
+ \sum_i\alpha_i=0,\quad \alpha_i+\delta\equiv p\pmod2,\quad
+ |\alpha_i+\delta|\le b-1,\quad |\alpha_i-\delta|\le b-x .
+\]
+\end{claim}
+La suma sale multiplicando a ambos lados por el vector de unos. Módulo dos, \(D\equiv J+A,\ G\equiv J+U\), y las filas de \(U\) tienen peso par. Las cotas salen de las entradas \(4(\alpha_i\pm\delta)\) de \(C\). Si \(x=b\), entonces \(\alpha_i=\delta\) aunque \(p=b-1\) es impar. Por tanto \(0<x<b\), \(p\ge b\), y ambos pesos son sumas de dos cuadrados \bookref{2}.
+\nuevaparte{4}{Componentes, trazas y congruencias}
+En L1, L2, L4 y L5 usamos el grafo que une \(i\ne j\) cuando \((U^2)_{ij}<0\). Sus \(h\) componentes \(P\) pueden diferir de las del soporte de \(A\).
+
+\lead{L1}
+\(U\one_P=0\). En efecto \(U^2\one_P=0\), luego \(\|U\one_P\|^2=0\). Además \(\ker U\) consta de los vectores constantes en cada componente por la identidad de energía del laplaciano \(U^2\) \bookref{1}.
+
+\lead{L2}
+A lo más dos componentes tienen tamaño impar. Los vectores \(G\one_P\) son ortogonales por la cota de \(G^2\) y tienen entradas de la paridad de \(|P|\) por L1. Para tres vectores impares ortogonales \(u,v,w\), el producto \((u+v)\tp(u+w)\) sería a la vez \(0\) y \(n\equiv2\pmod4\).
+
+\lead{L4, L5}
+Si \(AU=-UA\), \(A\) conserva \(\ker U\). Por tanto las sumas de fila de \(A\) sobre cada bloque son constantes en cada bloque de origen. Su matriz \(M\) cumple \(M^2=pI_h\). En la imagen de \(U\) ambos operadores son invertibles y anticonmutan. Tomando determinantes, \(n-h\) es par. Luego \(h\) es par y positivo.
+
+\lead{L3}
+La simetría de \(K\), \(K\one=0\) y \(2GH=-HK\) dan \(Kf=2tf\) con \(t\) par, pues \(Kf\) suma dos veces \(2b\) signos por fila. Pongamos
+\[
+ Q=\diag(G,0,-t),\qquad QW=W(-K/2),\qquad
+ \tr G^2=4b^2-t^2 .
+\]
+La última igualdad usa \(\tr Q^2=\tr K^2/4\). Intercambiando los dos miembros de algunas parejas hacemos positiva la primera columna de \(H\). Así \(\one\tp G\one=t-2bK_{11}\). Para \(V=U+G\) los términos exteriores suman \(n(n-1)\bmod4\). Si \(r\) cuenta las entradas diagonales no nulas de \(G\), entonces
+\[
+ \tr U+\tr G\equiv t+2,\quad \tr U\equiv 2-r,\quad
+ \tr G\equiv r+t\pmod4.
+\]
+En efecto, \(U\) tiene \((n^2-4b^2+t^2)/2\) signos negativos, un número par, y por simetría también es par su número en la diagonal.
+\nuevaparte{5}{El exponente de dos}
+\lead{L8}
+Para \(z\in\Z^n\), sea \(\eta_i=1\) si \(V_{ii}=-1\) y \(0\) en otro caso. Escribiendo \(V=J+2X\), la simetría de \(X\) y \(z_i^2\equiv z_i\bmod2\) dan
+\[
+       z\tp Uz\equiv-z\tp Gz+(\one\tp z)^2+2\eta\tp z\pmod4 .
+\]
+\begin{claim}{Teorema V}
+Si \(v_2(b)\) es impar, \(4\mid r\), \(\tr U\equiv2\pmod4\) y \(p\) es cuadrado.
+\end{claim}
+Trabajamos siempre con el producto escalar usual en \(\Q_2^{4b}\). Sea \(E\) el conjunto de vectores sobre \(\Z_2\) de suma par, \(h_0=\one/2\) y \(L=E+\Z_2h_0\). Es una red par y autodual. En efecto \(h_0^2=b\) es par, \(h_0\cdot E\subset\Z_2\) y los dos índices sobre \(E\) son dos.
+
+Como \(G\one\) y \(t\) son pares, \(QE\subset E\). Con la normalización de L3, \(Qh_0\) es entero de suma \(-bK_{11}\), par. Como \(K\equiv J\bmod2\), \(-K/2\) lleva \(E\) a enteros de suma cero y anula \(h_0\). Escribamos \(4b=2^{2k+1}u\), \(u\) unidad. Entonces \(L'=2^{-k}WL\) también es estable por \(Q\). Por \(W\tp W=4bI\), el producto se multiplica por \(2u\), así que \((L')^*=L'/2\) y sus normas cuadradas están en \(4\Z_2\).
+
+Sea \(y\) el indicador de la diagonal no nula de \(G\) ampliado por dos ceros. Su peso \(r\) es par por L3 y el peso de \(G\). La función \(z\mapsto z\cdot Qz\bmod2\) es aditiva en todo \(L\), por simetría e integralidad. En \(E\) vale \(y\cdot z\). Como \(2e_1\cdot h_0=1\), uno de \(c=y,y+2e_1\) representa la función en todo \(L\).
+
+Para \(z\in L\cap L'\), también \(Qz\in L\cap L'\), luego \(c\cdot z\equiv z\cdot Qz\equiv0\bmod2\). Así \(c/2\in(L\cap L')^*=L+L'/2\), por dualidad en redes de rango completo. Luego \(c=2a_0+d\), con \(a_0\in L,\ d\in L\cap L'\). Resulta \(r\equiv c^2\equiv d^2\equiv0\bmod4\). L3 da la traza y la sección 6 el cuadrado. \done
+\nuevaparte{6}{Componentes impares del soporte}
+Desde aquí hasta la sección 8 suponemos \(v_2(b)\) impar. Para una componente \(B\) del soporte de \(A\), de tamaño \(l\), sean \(A_B,U_B\) las submatrices principales. Como \(A\) es diagonal por bloques,
+\[
+ A_B^2=pI,\qquad A_BU_B+U_BA_B=2\alpha_B I,\qquad
+ p\tr U_B=\alpha_B\tr A_B .
+\]
+La última identidad se obtiene multiplicando por \(A_B\) y tomando trazas. Como \(\tr U\ne0\), alguna \(\tr A_B\ne0\). Es un múltiplo entero de \(\sqrt p\), luego \(p=s^2\) con \(s\ge2\). Sea \(k_B=\tr A_B/s\), diferencia de multiplicidades. Así \(k_B\equiv l\bmod2\) y
+\[
+           s\tr U=\sum_B\alpha_B k_B,\qquad \sum_B l_B\alpha_B=0 .
+\]
+
+\lead{Divisibilidad U}
+Si \(k_B\ne0\), entonces \(s\mid\alpha_B\). En efecto \(Y=A_BU_B-\alpha_B I\) anticonmuta con \(A_B\), luego es singular porque una semejanza entre \(A_B\) y \(-A_B\) anularía la traza. En un vector entero primitivo de su núcleo, \(A_BU_Bv=U_BA_Bv=\alpha_Bv\). Por tanto \(pU_B^2v=\alpha_B^2v\) y \(p\mid\alpha_B^2\).
+
+\lead{Cota clásica \bookref{3}}
+Si \(l\) es impar, dos filas del bloque comparten un número impar de ceros, pues su intersección de soportes es par. Con \(z=l-p\), cada cero de una fila se repite en \(z-1\) filas más. Así \(l-1\le z(z-1)\), o sea \(l\ge s^2+s+1\). La igualdad da un plano proyectivo de orden \(s\) sobre las posiciones nulas.
+
+\lead{Si \(s\) es impar}
+Los \(\alpha_B\) tienen igual paridad. Si fueran pares, las dos sumas de arriba serían iguales módulo cuatro, imposible. Son impares. Si todos los tamaños fueran pares, el balance daría \(0\equiv n\pmod4\). Hay exactamente dos tamaños impares, pues \(4p>n\) permite a lo más tres componentes.
+\nuevaparte{7}{La segunda rama y la criba}
+\lead{Si \(s\) es par}
+Como \(q=n-s^2\) es suma de dos cuadrados y \(n\equiv6\bmod8\), \(s\equiv2\bmod4\). Pongamos \(r_B=\rk_{\F_2}A_B,\ d_B=l_B-2r_B\ge0\). En efecto \(A_B^2\equiv0\bmod2\). Además \(\ker D=\operatorname{im}D\) módulo dos. Si \(Dv=2w\) sobre los enteros, \(Dw=(q/2)v\) y \(q/2\) es impar. Como \(D\equiv A+J\), se obtiene \(\sum d_B\le2\). Reducir \(A_B\pm sI\) módulo dos da \(|k_B|\le d_B\).
+
+El código binario \(C_B\) de las filas es doblemente par, por ortogonalidad y \(4\mid s^2\). Sumando \(i^{\mathrm{wt}(v)}\) por clases de \(C_B\), las exteriores al dual se cancelan por traslación. Queda
+\[
+       (1+i)^{l_B}=2^{r_B}\!\!\sum_{v\in C_B^\perp/C_B} i^{\mathrm{wt}(v)} .
+\]
+El argumento complejo da \(l_B\equiv0\bmod8\) si \(d_B=0\) y \(l_B\equiv\pm1\bmod8\) si \(d_B=1\). Un único defecto dos exigiría tamaño \(6\bmod8\), luego \(4\mid\alpha_B\) por el balance. Como \(k_B\) es par y los otros \(k\) son cero, contradice \(s\tr U\equiv4\bmod8\). Por tanto hay dos defectos uno y ambos tamaños son \(7\bmod8\).
+
+\subt{Una prueba corta para los tamaños}
+Sean \(l,r'\) los dos tamaños impares y \(e\) el restante, cero si falta. Definamos \(w=2(b-x)\) y \(L=s^2+s+1\), elevado a \(47\) para \(s=6\). Así \(l,r'\ge L\). Hay coeficientes de ambos signos por el balance y la traza. Algún coeficiente de un bloque de orden impar es no nulo y múltiplo de \(s\). Luego \(w>s\). Si \(n<2L+p\), falta el tercer bloque. En tal caso
+\[
+     ul=vr',\qquad u,v\ge1,\qquad s(u+v)\le w .
+\]
+Aquí \(su,sv\) son los valores absolutos de los dos coeficientes. Si \(s\) es par y \(w<10s\), entonces \(u\equiv v\bmod8\) y \(u+v<10\), luego \(u=v\) y \(l=r'=a\).
+\nuevaparte{8}{Los trece descartes por tamaños}
+En cada fila se probaron todos los \(s\) naturales con \(0<x=2b-1-s^2<b\), conservando sólo los que admiten \(q=4b-2-s^2=i^2+j^2\). Un guion significa que no quedó ninguno. El orden de la tercera columna coincide con el de la segunda.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(b\)&\((x,s)\)&Contradicción\\
+\midrule
+ 6 & \((2,3)\) & \(2L=26>22\)\\
+ 8 & --- & Ningún peso admisible\\
+10 & --- & Ningún peso admisible\\
+14 & \((2,5)\)& \(2L=62>54\)\\
+22 & \((18,5),(7,6)\) & \(e=0,\ w=8<10\quad /\quad 2L=94>86\)\\
+26 & \((2,7)\)& \(2L=114>102\)\\
+30 & \((23,6)\)& \(e=0,\ l=59\not\equiv7\bmod8\)\\
+32 & \((27,6)\)& \(e=0,\ w=10<12\)\\
+54 & --- & Ningún peso admisible\\
+56 & \((11,10)\)& \(l=r'=111\), plano de orden diez\\
+62 & \((23,10),(2,11)\)& \(e=0,\ l=123\not\equiv7\bmod8\quad /\quad 266>246\)\\
+78 & \((74,9)\)& \(w=8<9\)\\
+90 & --- & Ningún peso admisible\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{\(b=56\)}
+Aquí \(n=222\) y cada bloque impar tiene al menos \(111\) filas. La igualdad en ambos produce el plano imposible por \bookref{4}. En la formalización, la exclusión del tamaño \(111\) para \(s=10\) se declara como hipótesis.
+
+\lead{Límites de la prueba}
+En \(b=12\) el exponente de dos es par. En \(b=18\), \(x=10,\ s=5\) admite dos tamaños \(35\) con coeficientes opuestos \(5,-5\) y \(\delta=0\) en la prueba de tamaños. No se decide la existencia de una pieza en estos casos. Para \(b\equiv0\bmod4\) los bloques pueden tener el mismo tamaño \(7\bmod8\). No imponemos ninguna cota que exija tamaños distintos.
+\nuevaparte{9}{El descarte de orden catorce}
+Tomemos \(b=4,\ a=7,\ n=14\). La sección 2 excluye \(x=0\), la paridad excluye \(x=4\), y \(x=1\) daría peso \(6\), que no es suma de dos cuadrados.
+
+\lead{\(x=2\)}
+Aquí \(p=5,\ q=9\). Todo bloque de \(A\) tiene orden par por el determinante. Si todos los \(\alpha_B\) fuesen impares, su balance daría \(0\equiv14\bmod4\). Son pares, luego \(\delta\) es impar y \(|\delta|\le2\) al promediar las cotas. Sobre \(\F_3\), \(D^2=0\) y \(DG+GD=\pm2I\) implican \(\ker D=\operatorname{im}D\). Este espacio totalmente isotrópico de dimensión siete exigiría que \(-1\) fuese cuadrado. En efecto, una base adaptada con vectores duales da matriz de Gram \(\left(\begin{smallmatrix}0&I\\I&F\end{smallmatrix}\right)\) de determinante \((-1)^7\).
+
+\lead{\(x=3\)}
+Ahora \(p=4,\ q=10\). La paridad y \(|\alpha_i-\delta|\le1\) dan \(\alpha_i=\delta=0\) por el balance. Recorremos \(A^2=4I\) salvo permutaciones y cambios de signo simultáneos de filas y columnas. Al descubrir vértices nuevos se les da arista positiva y etiquetas consecutivas. Se completan las filas de peso cuatro respetando simetría y ortogonalidad. La comparación por isomorfismos con signo da 28 bloques conexos hasta orden 14 y, por sumas directas, 68 clases de orden 14.
+
+En cada intersección de \(c\) entradas de dos filas de \(D\), los signos deben diferir \(c/2\) veces. Las ecuaciones de paridad dejan 16 clases. Identificar \(A\) con \(-A\) y restaurar los cambios de signo que pueden afectar a \(U\one=0\) da una cobertura de 1\,198 orientaciones. Para cada una se buscan matrices ternarias simétricas \(U\) con \(U\one=0,\ AU=-UA,\ U^2\off0\) y a lo más 64 ceros.
+
+De las 2\,660 salidas, 1\,124 tienen 12, 36, 44, 52 o 56 ceros, incompatibles con \(64-t^2\). En las 1\,536 restantes, de 60 ceros, tres filas de \(U\) son ortogonales por pares y cada par tiene exactamente las mismas dos columnas nulas comunes. Por la cota de \(G^2\), las tres filas de \(G\) restringidas a esas dos columnas serían vectores de signos ortogonales por pares. Es imposible. \done
+\nuevaparte{10}{Restricciones en primos impares}
+\begin{claim}{L6 y refuerzo W}
+Si \(\ell\) es primo impar y \(v_\ell(b)\) es impar, el polinomio característico de \(Q\) es cuadrado módulo \(\ell\) y \(\ell\mid t\). Si además \(\ell\equiv3\bmod4\), entonces \(\ell\mid\delta\).
+\end{claim}
+Tomemos \(L=\Z_\ell^{4b},\ L'=\ell^{-k}WL\), con \(2k+1=v_\ell(b)\). Ambas redes son estables por \(Q\), pues \(2\) es unidad. Sus duales son \(L\) y \(\ell^{-1}L'\). La imagen \(C_0\) de \(L\cap L'\) en \(L/\ell L\) es isotrópica. Para \(z\in L\) perpendicular a ella módulo \(\ell\), \(z/\ell\in L+\ell^{-1}L'\), luego \(C_0=C_0^\perp\). En una base adaptada, la autoadjunción da dos bloques diagonales transpuestos y el polinomio es cuadrado.
+
+\lead{\(\ell\mid t\)}
+Sobre los reales, \(Y=DG-\delta I\) anticonmuta con \(G\) y \(Y^2=\delta^2I-qG^2\). Los valores propios no nulos se emparejan con sus opuestos salvo, posiblemente, \(g,-g\) con \(qg^2=\delta^2\). Si sobra alguno, la traza da \(g\) racional y por tanto entero. Su exceso es par, pues \(G\) es de orden par y \(Y\) es antisimétrica e invertible en el núcleo cuando \(\delta\ne0\). Si \(\delta=0\), \(D\) empareja todos los valores no nulos. Así el polinomio es par salvo un factor \((X-g)^{2j}\). Dividir por ese factor mónico conserva coeficientes enteros. La multiplicidad de cero sigue par módulo \(\ell\). Los dos factores extra de \(Q\), \(X(X+t)\), fuerzan \(\ell\mid t\).
+
+\lead{\(\ell\mid\delta\)}
+Sobre \(\F_\ell\) la parte primaria de cero de \(Q\) es hiperbólica. En efecto, el proyector primario es un polinomio en \(Q\), es autoadjunto y descompone \(C_0\) en las dos partes. Si \(\delta\ne0\) en el cuerpo, cada bloque nilpotente \(J\) de \(G\) cumple \(JB+BJ=2\delta I\) con el bloque correspondiente de \(D\). La suma alternada de la diagonal izquierda se cancela y la derecha no en tamaño impar. Todos los tamaños son pares.
+
+En cada cadena tomamos la mitad próxima al núcleo. Juntas son isotrópicas, moviendo potencias de \(G\) de un lado al otro del producto. Dan media dimensión. Así la parte de cero de \(G\) sería hiperbólica, pero la de \(Q\) añade \(\langle1,1\rangle\), anisótropa si \(\ell\equiv3\bmod4\). Sus determinantes dan la contradicción. \done
+\nuevaparte{11}{Qué se ha verificado}
+\lead{Prioridad}
+D1, D5 y D6 se toman de \bookref{1}. L1 aplica el argumento del laplaciano de D2. L2 adapta la obstrucción de paridad de D5. L4 y L5 usan particiones equitativas y un determinante. L8 es una identidad elemental para cualquier matriz simétrica de signos. No contamos estos mecanismos como nuevos.
+
+Las condiciones de peso y tamaño ya figuran en \bookref{2} y \bookref{3}. Para los códigos y las redes hay antecedentes generales \bookref{5}, \bookref{6}. Nuestra búsqueda no localizó la exclusión R en este sistema, las restricciones conjuntas de L3, V, U y L6 con W, ni una lista equivalente de estos catorce descartes. Cada fila se considera una aplicación del mismo criterio, salvo el recorrido de la sección 9. Quedan sin cotejo íntegro la tesis de Lortz y el trabajo de 2002 \bookref{7}, \bookref{8}.
+
+\lead{Lean 4.29.1}
+El índice contiene 76 controles de axiomas en 21 módulos. Incluye la paridad de R, L1--L5, L8, el cálculo del peso, las restricciones por bloque, la divisibilidad, la cota por ceros, los pasos de dualidad y espectro con hipótesis explícitas, la criba aritmética y el corte final de orden 14.
+
+Se mantienen como pruebas en el texto o resultados externos la reducción inicial y la clasificación de los bloques de R, la elección concreta de redes y bases, la parte de W para \(\delta\), los resultados de códigos, el teorema de los dos cuadrados y la inexistencia del plano. La conexión entre módulos se especifica en el texto. La generación exhaustiva de la sección 9 es un cálculo externo. El verificador ejecutable de Lean vuelve a leer las matrices. No se afirma una formalización integral del teorema principal.
+
+\lead{Contribuciones}
+Juan Luis Linares Oyarzún dirigió el estudio. Claude desarrolló el recuento y las leyes de componentes. GPT aportó las reducciones R, T, U, V y W. Codex revisó las fuentes, formalizó pruebas, verificó la cobertura y preparó las dos ediciones. Claude revisó los argumentos. La revisión asistida por IA no equivale al arbitraje de una revista.
+\nuevaparte{12}{Referencias y materiales}
+\begingroup\small
+\bref{1}{J. L. Linares Oyarzún, \emph{Obstrucciones de producto y rigidez de dos bloques para números de Ramsey de grafos bipartitos}, prepublicación, parte D (2026).}{https://doi.org/10.5281/zenodo.25769707}
+\bref{2}{H. C. Chan, C. A. Rodger, J. Seberry, \emph{On inequivalent weighing matrices}, condiciones necesarias, p.~300.}{https://documents.uow.edu.au/~jennie/WEBPDF/107_1986.pdf}
+\bref{3}{J. Seberry Wallis, A. L. Whiteman, \emph{Some results on weighing matrices}, Bull. Austral. Math. Soc., \S2, pp.~436--437.}{https://doi.org/10.1017/S0004972700024096}
+\bref{4}{C. Bright, K. K. H. Cheung, B. Stevens, I. Kotsireas, V. Ganesh, \emph{A SAT-based Resolution of Lam's Problem}.}{https://arxiv.org/abs/2012.04715}
+\bref{5}{M. Harada, A. Munemasa, \emph{On the Classification of Weighing Matrices and Self-Orthogonal Codes}.}{https://arxiv.org/abs/1011.5382}
+\bref{6}{A. Munemasa, H. Tamura, \emph{The Codes and the Lattices of Hadamard Matrices}.}{https://arxiv.org/abs/1006.2414}
+\bref{7}{R. Lortz, \emph{Über Ramseyzahlen vollständiger bipartiter Graphen}, TU Braunschweig (1999). Ficha bibliográfica.}{https://d-nb.info/959597964}
+\bref{8}{R. Lortz, I. Mengersen, \emph{On the Ramsey numbers \(r(K_{2,n-1},K_{2,n})\) and \(r(K_{2,n},K_{2,n})\)}, Utilitas Mathematica 61 (2002), 87--95. Índice.}{https://combinatorialpress.com/um/vol61/}
+\endgroup
+\subt{Reproducción}
+El repositorio contiene ambos textos, el índice de teoremas, los programas de recuento y las instrucciones. Los datos del caso de orden 14 acompañan al depósito de Zenodo. La lista de sumas SHA-256 permite comprobar los archivos.
+
+\href{https://github.com/juanluislinares-coder/ramsey-k2n-paired-components}{\textsf{GitHub \quad ramsey-k2n-paired-components}}\par
+\href{https://doi.org/10.5281/zenodo.25772853}{\textsf{Zenodo \quad 10.5281/zenodo.25772853}}\par
+\medskip
+{\small\textcopyright\ 2026 Juan Luis Linares Oyarzún. Texto y datos bajo \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Código bajo \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.}
+\end{document}

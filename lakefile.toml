@@ -1,0 +1,12 @@
+name = "PairedRows"
+version = "1.0.0"
+defaultTargets = ["PairedRows"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+[[lean_lib]]
+name = "PairedRows"
+roots = ["BordeDBase","BordeDNucleo","BordeDRango","Componentes","Catorce","Cociente","Paridad","Congruencias","Normalizacion","Criba","Balance","TrazaBloque","Divisibilidad","Defecto","Ceros","Hadamard","Reticulo","Polinomio","Reduccion","Espectro","Indice"]

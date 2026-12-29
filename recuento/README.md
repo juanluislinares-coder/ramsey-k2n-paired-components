@@ -1,0 +1,27 @@
+# Orden 14 · Order 14
+
+**Datos y etiquetas.** El archivo de Zenodo se extrae en un directorio temporal. `signos14.txt` tiene 1.198 líneas numeradas desde cero. Contienen el identificador del bloque base, una máscara de signos y la matriz A por filas. `U14.txt` contiene el índice de orientación y 196 caracteres por matriz, en orden lexicográfico. `registro` reúne sólo los resúmenes de los tramos y sus recuentos por orientación. Los tiempos y números de nodos dependen del orden de ramificación.
+
+**Cobertura.** `clases.cpp` produce las A conexas por orden de descubrimiento. El cambio de signo de cada vértice nuevo fija el signo de su primera arista. La comparación posterior prueba isomorfismo por permutación y signos. Se hallan 694 hojas y 28 clases conexas hasta orden 14. Las sumas directas dan 68 clases de orden 14. Las ecuaciones lineales para la paridad de los signos de D dejan 16. Se comprueba que las 12 bases almacenadas las cubren salvo el signo global de A. En cada base se recorren los automorfismos con signo y las equivalencias con la negativa. Sus imágenes de las orientaciones almacenadas cubren las 16.384 máscaras. Se usa cobertura, sin afirmar minimalidad de la lista.
+
+**Búsqueda de U.** `filas.c` enumera filas ternarias de suma cero, perpendiculares a A1 por UA1 = 0. Comprueba simetría, AU + UA = 0, el signo de los productos fuera de la diagonal y el presupuesto restante de cada fila de U², cuya suma es cero. Cuando queda una sola fila desconocida en una relación, su coeficiente es ±1 y se deduce exactamente. En otro caso cada término pendiente aporta a lo más uno por coordenada. Si dos entradas de A1 difieren, las filas correspondientes son ortogonales por el núcleo de U². Este último filtro adicional conserva todas las soluciones.
+
+**Registro.** `cobertura.awk` concilia los tramos completos en 60 clases de residuos, los trabajos individuales y los 44 fragmentos de la orientación 446. Para esta última se escoge una fila de mínimo número de ceros, usando permutaciones que preservan A para elegir su representante y su estabilizador para ordenar sus entradas. El programa comprueba las permutaciones suministradas. Si hay empates la cobertura puede tener repeticiones. Esta orientación no dio salidas.
+
+Se repitieron las orientaciones 425 y 442 con fila de inicio 0 fija. Dividir una orientación en trabajos con filas de inicio elegidas por tiempo no garantiza cobertura. Con AU + UA = DG + GD = 0 se anulan las trazas de U y G por la identidad de traza de la sección 6. Por L3 se tiene t ≡ 2 módulo 4 y a lo más 60 ceros. Los recorridos fijos a ese límite dieron cero salidas. También se regeneraron las 96 de la orientación 104 y coincidieron exactamente. La verificación de esta edición reutiliza los demás recorridos completos archivados.
+
+**Corte final.** `Validar.lean` se ejecuta con Lean como programa. Comprueba las ecuaciones en las salidas y encuentra el certificado de la sección 9. Los teoremas de `Catorce.lean` justifican la contradicción para cada tipo de certificado. El núcleo de Lean no certifica que la búsqueda externa agote todos los casos.
+
+## English
+
+**Data and labels.** Lines of `signos14.txt` are indexed from zero. Each stores a base identifier, a sign mask and A in row order. Each sorted line of `U14.txt` gives an orientation index and 196 symbols. The log directory contains batch summaries and counts. Branching order can change times and node counts.
+
+**Coverage.** The C++ check grows connected matrices in discovery order, with each new vertex switched to make its first edge positive. Signed isomorphisms reduce 694 leaves to 28 connected classes up to order 14. Direct sums give 68 classes at order 14. Necessary sign equations for D leave 16. The 12 stored bases cover these up to overall negation of A. Signed automorphisms and equivalences to the negative cover all 16,384 masks for each base from the stored orientations. No minimality is claimed.
+
+**Row search.** Rows of U have sum zero and are perpendicular to A1 since UA1 = 0. The program checks symmetry, AU + UA = 0, nonpositive products off the diagonal and the remaining budget in each zero-sum row of U². A single missing neighbour has coefficient ±1 and is determined. Otherwise each missing term contributes at most one in each coordinate. The additional orthogonality test for distinct entries of A1 follows from the kernel of U².
+
+**Logs.** The AWK check reconciles the 60 residue classes with individual reruns and the 44 fragments of orientation 446. That orientation uses a row with a minimum number of zeros, permutation orbits for its index and the stabilizer for its entries. The program checks that the permutations preserve A. Ties may repeat representatives. This orientation had no outputs.
+
+Orientations 425 and 442 were rerun from a fixed row 0 to avoid different timing choices across fractions. Exact anticommutation makes both traces zero by the trace identity of Section 6. Hence L3 gives t ≡ 2 modulo 4 and at most 60 zeros. Neither rerun produced a candidate. All 96 outputs of orientation 104 were also regenerated and matched. This edition uses archived completed traversals elsewhere.
+
+**Final cut.** The Lean executable checks the output equations and finds the Section 9 certificates. The kernel proofs in `Catorce.lean` justify the two terminal contradictions. Exhaustiveness of the external enumeration lies outside the Lean kernel.
